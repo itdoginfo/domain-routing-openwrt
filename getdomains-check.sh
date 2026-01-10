@@ -420,7 +420,7 @@ if [ "$OVPN" == true ]; then
   fi
 
   # Check OpenVPN redirect-gateway
-  if grep -q redirect-gateway /etc/openvpn/*; then
+  if grep -q redirect-gateway /etc/openvpn/* && ! grep -q 'pull-filter ignore redirect-gateway' /etc/openvpn/*; then
     checkpoint_false "$OPENVPN_REDIRECT_GATEWAY_ENABLED"
   else
     checkpoint_true "$OPENVPN_REDIRECT_GATEWAY_DISABLED"
